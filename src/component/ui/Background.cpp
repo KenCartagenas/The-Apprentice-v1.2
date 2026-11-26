@@ -5,9 +5,9 @@ std::string Background::getID() const {
     return id;
 }
 
-void Background::update(TimeInfo time) {
+void Background::update(GameInfo& gameInfo) {
     if (!texture) return;
-    currentFrame = (time.frameCount/20) % texture->getTexture().size();
+    currentFrame = (gameInfo.time.frameCount/20) % texture->getTexture().size();
 }
 
 int Background::getZIndex() const {

@@ -5,21 +5,21 @@
 #include "utilities/TimeInfo.h"
 #include "renderer/Renderer.h"
 #include "scene/Scene.h"
+#include "utilities/GameInfo.h"
 
 class Game {
 private:
-    bool startGame = false;
-    bool shouldClose = false;
     Renderer renderer;
     TextureRegistry gameTextureRegistry;
     std::unique_ptr<Scene> currentScene;
 
 public:
+    GameInfo gameInfo;
     Game() = default;
     void init();
     void run(TimeInfo time);
     void render();
-    void update(TimeInfo time);
+    void update();
 
     template <typename TScene>
     void changeScene() {

@@ -2,7 +2,14 @@
 #include "../includes/texture/TextureAsset.h"
 #include "../includes/utilities/TimeInfo.h"
 #include "../includes/scene/gameScene/MainMenuScene.h"
+#include "../includes/scene/gameScene/GameMapScene.h"
+
 void Game::init() {
+    gameInfo.mousePosition = GetMousePosition();
+    gameInfo.shouldClose = false;
+    gameInfo.startGame = false;
+    gameInfo.startGameClicked = false;
+    gameInfo.time = TimeInfo{0.0f, 0};
     gameTextureRegistry.addTextureToRegistry(std::make_shared<TextureAsset>("mainMenuBg", "assets/bg/mainmenu/", 5));
     gameTextureRegistry.addTextureToRegistry(std::make_shared<TextureAsset>("graySelector", "assets/component/graySelector/", 1));
     gameTextureRegistry.addTextureToRegistry(std::make_shared<TextureAsset>("redSelector", "assets/component/redSelector/", 1));
@@ -14,12 +21,18 @@ void Game::init() {
 }
 
 void Game::run(TimeInfo time) {
-    update(time);
+    gameInfo.time = time;
+    update();
     render();
 }
 
-void Game::update(TimeInfo time) {
-    currentScene->update(time);
+void Game::update() {
+    gameInfo.mousePosition = GetMousePosition();
+    if (gameInfo.startGame && gameInfo.startGameClicked) {
+        changeScene<GameMapScene>();
+        gameInfo.startGameClicked = false;
+    }
+    currentScene->update(gameInfo);
 }
 
 void Game::render() {

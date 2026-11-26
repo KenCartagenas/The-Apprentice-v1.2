@@ -12,7 +12,7 @@ int main() {
     Game game;
     game.init();
     uint64_t frameCount = 0;
-    while(!WindowShouldClose()) {
+    while(!WindowShouldClose() && !game.gameInfo.shouldClose) {
         TimeInfo time{GetFrameTime(), frameCount++};
         BeginDrawing();
         ClearBackground(RAYWHITE);

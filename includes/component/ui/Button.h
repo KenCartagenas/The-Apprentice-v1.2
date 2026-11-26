@@ -11,18 +11,21 @@ class Button : public Component, public IDrawable {
 private:
     std::string id;
     std::string text;
+    std::shared_ptr<TextureAsset> texture;
     Vector2 position;
     Vector2 dimension;
     int zIndex;
     int currentFrame = 0;
-    std::shared_ptr<TextureAsset> texture;
 
 public:
     Button() = default;
-    Button(std::string id, std::string text, Vector2 position, Vector2 dimension, int zIndex = 100) :
-    id(id), text(text), position(position), dimension(dimension), zIndex(zIndex) {}
+    Button(std::string id, std::string text, std::shared_ptr<TextureAsset> texture, Vector2 position, Vector2 dimension, int zIndex = 100) :
+    id(id), text(text), texture(texture), position(position), dimension(dimension), zIndex(zIndex) {}
+    bool isClicked() const;
+    bool isHovered() const;
+    void changeTexture(std::shared_ptr<TextureAsset> newTexture);
     std::string getID() const override;
-    void update(TimeInfo time) override;
+    void update(GameInfo& gameInfo) override;
     int getZIndex() const override;
     void draw() const override;
 };

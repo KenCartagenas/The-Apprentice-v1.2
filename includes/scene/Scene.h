@@ -7,6 +7,7 @@
 #include "../component/Component.h"
 #include "../component/IDrawable.h"
 #include "../texture/TextureRegistry.h"
+#include "../utilities/GameInfo.h"
 
 class Scene {
 private:
@@ -34,9 +35,9 @@ public:
         components.push_back(std::move(component));
         return rawPtr;
     }
-    virtual void update(TimeInfo time) {
+    virtual void update(GameInfo& gameInfo) {
         for (auto& component : components) {
-            component->update(time);
+            component->update(gameInfo);
         }
     }
 

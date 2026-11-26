@@ -1,13 +1,29 @@
+#include <iostream>
 #include "../../../includes/component/ui/Button.h"
 #include "../../../includes/utilities/TimeInfo.h"
 
-std::string Button::getID() const {
+bool Button::isClicked() const {
+    Vector2 mouse = GetMousePosition();
+    return IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && mouse.x >= position.x && mouse.x <= position.x+dimension.x && mouse.y >= position.y && mouse.y <= position.y+dimension.y;
+}
+
+bool Button::isHovered() const {
+    Vector2 mouse = GetMousePosition();
+    return mouse.x >= position.x && mouse.x <= position.x+dimension.x && mouse.y >= position.y && mouse.y <= position.y+dimension.y;
+}
+
+void Button::changeTexture(std::shared_ptr<TextureAsset> newTexture) {
+    texture = newTexture;
+}
+
+std::string Button::getID() const
+{
     return id;
 }
 
-void Button::update(TimeInfo time) {
+void Button::update(GameInfo& gameInfo) {
     if (!texture) return;    
-    currentFrame = (time.frameCount/20) % texture->getTexture().size();
+    currentFrame = (gameInfo.time.frameCount/20) % texture->getTexture().size();
 }
 
 int Button::getZIndex() const {
@@ -23,7 +39,8 @@ void Button::draw() const {
     };
     Rectangle dest = {
         position.x, position.y,
-        position.x+dimension.x, position.y+dimension.y
+        dimension.x, dimension.y
     };
     DrawTexturePro(frames.at(currentFrame), source, dest, {0, 0}, 0, RAYWHITE);
 }
+

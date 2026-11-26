@@ -17,7 +17,7 @@ public:
     Background(std::string id, std::shared_ptr<TextureAsset> texture, int zIndex = 1) :
     id(id), texture(texture), zIndex(zIndex) {}
     std::string getID() const override;
-    void update(TimeInfo time) override;
+    void update(GameInfo& gameInfo) override;
     int getZIndex() const override;
     void draw() const override;
 };
