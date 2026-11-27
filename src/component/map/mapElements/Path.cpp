@@ -1,12 +1,40 @@
 #include <cmath>
+#include <random>
 #include "../../../../includes/component/map/mapElements/Path.h"
 
-void Path::setPathStart(Vector2 newPathStart) {
-    pathStart = newPathStart;
-}
+void Path::setPath(Vector2 newPathStart) {
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    std::uniform_int_distribution<int> dist(1, 100);
 
-void Path::setPathEnd(Vector2 newPathEnd) {
-    pathEnd = newPathEnd;
+    if (newPathStart.x == 0)
+        isPathStartHorizontal = true;
+    else
+        isPathStartHorizontal = false;
+    pathStart = newPathStart;
+
+    int randomNum = dist(gen);
+    int widthBlocks = (int)std::ceil((float)GetScreenWidth()/32.0f);
+    int heightBlocks = (int)std::ceil((float)GetScreenHeight()/32.0f);
+    int offset = 3;
+    if (isPathStartHorizontal) {
+        if (randomNum % 2 == 0) {
+            pathEnd.x = widthBlocks-1;
+            pathEnd.y = dist(gen)%(heightBlocks+1-offset)+offset;
+        } else {
+            pathEnd.x = ((randomNum/2)%2==0) ? dist(gen)%(widthBlocks+1-offset)+offset : 0;
+            pathEnd.y = (pathStart.y == 0) ? heightBlocks-1 : 0;
+        }
+    } else {
+        int randomNumberForVerticalPathStart = dist(gen);
+        if (randomNumberForVerticalPathStart%2==0) {
+            pathEnd.x = widthBlocks-1;
+            pathEnd.y = dist(gen)%(heightBlocks+1-offset)+offset;
+        } else {
+            pathEnd.x = dist(gen)%(widthBlocks+1-offset)+offset;
+            pathEnd.y = (pathStart.y == 0) ? heightBlocks-1 : 0;
+        }
+    }
 }
 
 Vector2 Path::getPathStart() const {
@@ -19,8 +47,7 @@ Vector2 Path::getPathEnd() const {
 
 Vector2 Path::getNewPathStart() const {
     Vector2 newPathStart;
-    bool isHorizontal = (pathEnd.x == (int)std::ceil((float)GetScreenWidth()/32.0f)-1) ? true : false;
-    if (isHorizontal) {
+    if (pathEnd.x == (int)std::ceil((float)GetScreenWidth()/32.0f)-1) {
         newPathStart.x = 0;
         newPathStart.y = pathEnd.y;
     } else {

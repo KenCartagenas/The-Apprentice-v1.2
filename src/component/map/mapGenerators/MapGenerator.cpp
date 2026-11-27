@@ -1,5 +1,4 @@
 #include <cmath>
-#include <iostream>
 #include "../../../../includes/component/map/mapGenerator/MapGenerator.h"
 #include "../../../../includes/component/map/mapElements/BaseMap.h"
 

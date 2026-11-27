@@ -1,4 +1,5 @@
 #pragma once
+#include <string>
 #include "../Map.h"
 
 class MapGenerator {
@@ -8,4 +9,5 @@ public:
     
 protected:
     virtual std::string getTileString() const = 0;
+    virtual std::string getPathTileString(std::string position) const = 0;
 };

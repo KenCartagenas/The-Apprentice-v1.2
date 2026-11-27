@@ -7,3 +7,7 @@ std::string GreenTerrainMapGenerator::getTileString() const {
     std::uniform_int_distribution<int> dist(0, terrainChoices.size()-1);
     return terrainChoices[dist(gen)];
 }
+
+std::string GreenTerrainMapGenerator::getPathTileString(std::string position) const {
+    return pathChoices.at(position);
+}

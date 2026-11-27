@@ -14,7 +14,7 @@ Path *Map::getPath() {
 }
 
 void Map::setPath(Vector2 pathStart) {
-    path->setPathStart(pathStart);
+    path->setPath(pathStart);
 }
 
 void Map::setBaseMap() {

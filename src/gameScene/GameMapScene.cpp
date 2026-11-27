@@ -1,3 +1,5 @@
+#include <iostream>
+#include <cmath>
 #include "../../includes/scene/gameScene/GameMapScene.h"
 #include "../../includes/component/map/Map.h"
 #include "../../includes/component/map/mapGenerator/GreenTerrainMapGenerator.h"
@@ -16,6 +18,9 @@ void GameMapScene::update(GameInfo& gameInfo) {
         GreenTerrainMapGenerator greenTerrainMapGenerator;
         Vector2 newPath = map->getPath()->getNewPathStart();
         greenTerrainMapGenerator.generateMap(*map, newPath);
+        //std::cout << "Width: " << (int)std::ceil((float)GetScreenWidth()/32.0f) << '\n';
+        //std::cout << "Height: " << (int)std::ceil((float)GetScreenHeight()/32.0f) << '\n';
+        //std::cout << "Start: " << map->getPath()->getPathStart().x << " " << map->getPath()->getPathStart().y << '\n';
+        //std::cout << "End: " << map->getPath()->getPathEnd().x << " " << map->getPath()->getPathEnd().y << "\n\n";
     }
-    
 }
